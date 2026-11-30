@@ -23,6 +23,11 @@ function add_element() {
     icon.rel = 'icon';
     icon.href = 'assets/imgs/logo/logo.svg';
     document.head.append(icon);
+
+    // const supa_bibliotec = document.createElement("script");
+    // supa_bibliotec.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";
+    // document.head.append(supa_bibliotec);
+
 }
 
 //* ============== tema ==============
@@ -293,6 +298,41 @@ if (btnCarregar) btnCarregar.addEventListener('click', loadContatos);
 const anoEl = $('ano');
 if (anoEl) anoEl.textContent = new Date().getFullYear();
 
+//* ============== boas-vindas ==============
+async function mostrarBoasVindas() {
+    const el = $('boas-vindas');
+    if (!el) return; // só funciona nas páginas que têm o elemento
+
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session) {
+        el.textContent = '';
+        return;
+    }
+
+    const user = session.user;
+
+    // Procura o nome na tabela profiles e, se não achar, usa o nome do cadastro
+    const { data: profile } = await supabaseClient
+        .from('profiles')
+        .select('full_name')
+        .eq('id', user.id)
+        .maybeSingle();
+
+    const nomeCompleto = profile?.full_name || user.user_metadata?.full_name || user.email;
+    const primeiroNome = nomeCompleto.split(' ')[0];
+
+    // textContent evita que o nome seja interpretado como HTML
+    el.textContent = `Bem-vindo, ${primeiroNome}!`;
+}
+
+mostrarBoasVindas();
+
+// Atualiza a mensagem quando o usuário entra ou sai sem recarregar a página
+supabaseClient.auth.onAuthStateChange((event) => {
+    if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') {
+        mostrarBoasVindas();
+    }
+});
 
 //* ============== ativar funções ==============
 add_element();
