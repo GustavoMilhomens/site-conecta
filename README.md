@@ -19,7 +19,7 @@ Projeto desenvolvido na disciplina de **Desenvolvimento Web** do IFTO, Campus Fo
 - [ ] Contatos (lista telefônica centralizada)
 - [ ] Grupos de contatos e compromissos
 - [ ] Configurações da conta
-- [ ] Modo escuro (opcional)
+- [x] Modo escuro 
 
 ---
 
@@ -148,7 +148,7 @@ Os 5 ícones da sidebar ficam em `icons/` e são referenciados pelo JavaScript, 
 | `#C1C6D7` | Borda | Contorno de cards e divisores |
 | `#9E3D00` | Prioridade média | Tarefas (a confirmar) |
 
-### Tema escuro (opcional)
+### Tema escuro 
 
 O protótipo não tem versão escura oficial. Esta é uma proposta que mantém a identidade visual:
 
@@ -237,15 +237,15 @@ Por ser um projeto **estático** (HTML, CSS e JavaScript puros), não há build 
 - [x] Estrutura HTML das páginas
 - [x] Landing page
 - [x] Publicação no GitHub Pages
-- [ ] Login e cadastro funcionais
+- [x] Login e cadastro funcionais
 - [ ] Agenda funcional
 - [ ] Tarefas funcionais
 - [ ] Contatos funcionais
 - [ ] Grupos funcionais
 - [ ] Configurações
 - [ ] Sidebar reutilizável via JS
-- [ ] Modo escuro
-- [ ] Responsividade (mobile, tablet e desktop)
+- [x] Modo escuro
+- [x] Responsividade (mobile, tablet e desktop)
 - [ ] Revisão final e testes
 
 ---
